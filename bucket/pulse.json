@@ -1,0 +1,50 @@
+{
+    "version": "1.0.60",
+    "description": "为 Windows 打造的现代文件管理器, 让浏览、搜索和整理文件更顺手。",
+    "homepage": "https://github.com/jimmgreen/pulse",
+    "license": "Apache-2.0",
+    "notes": [
+        "这是解包版: 不安装 PulseIndex 服务, 也不接管资源管理器的双击、Win+E、此电脑和回收站。",
+        "程序内置更新会下载官方安装器并覆盖到 Program Files, 不会更新 Scoop 目录。请用 scoop update pulse 升级, 并在设置里关闭「自动检查更新」。",
+        "若在设置里开启了资源管理器接管, 卸载前请先在设置里关闭; 关闭不了时导入 scripts/pulse/restore-shell.reg 撤销残留的接管项。",
+        "更新或卸载前请先退出 Pulse, 否则文件被占用会导致操作失败。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/jimmgreen/pulse/releases/download/v1.0.60/PulseSetup-1.0.60.exe",
+            "hash": "827aebcb14a9e4f4ec8281cf89e339cc887ec6f541ff6e80518ac463732c5234"
+        }
+    },
+    "depends": "7zip",
+    "pre_install": [
+        ". \"$bucketsdir\\$bucket\\scripts\\pulse\\extract.ps1\"",
+        "Extract-PulseSetup -Setup \"$dir\\PulseSetup-$version.exe\" -Destination $dir -Version $version",
+        "Remove-Item -Force \"$dir\\PulseSetup-$version.exe\""
+    ],
+    "post_install": [
+        "$folder = Join-Path ([Environment]::GetFolderPath($(if ($global) { 'CommonStartMenu' } else { 'StartMenu' }))) 'Programs\\Scoop Apps'",
+        "$shell = New-Object -ComObject WScript.Shell",
+        "$shortcut = $shell.CreateShortcut((Join-Path $folder 'Pulse.lnk'))",
+        "$shortcut.TargetPath = \"$original_dir\\pulse.exe\"",
+        "$shortcut.WorkingDirectory = $original_dir",
+        "$shortcut.Save()"
+    ],
+    "shortcuts": [
+        [
+            "pulse.exe",
+            "Pulse"
+        ]
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/jimmgreen/pulse/releases",
+        "jsonpath": "$[*].tag_name",
+        "regex": "\"v([\\d.]+)\""
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/jimmgreen/pulse/releases/download/v$version/PulseSetup-$version.exe"
+            }
+        }
+    }
+}

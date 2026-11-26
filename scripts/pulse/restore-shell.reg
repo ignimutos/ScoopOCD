@@ -1,0 +1,57 @@
+Windows Registry Editor Version 5.00
+
+; Undo the Explorer takeover Pulse can switch on from its settings.
+;
+; From the settings page Pulse writes four values into HKCU\Software\Classes
+; and keeps a backup under HKCU\Software\Pulse\ShellIntegration\Backups. Its
+; own switch restores them. After "scoop uninstall pulse" the program is gone
+; and cannot restore them, so import this file instead.
+;
+; Stock Windows defines neither Directory\shell\open nor Drive\shell\open, and
+; HKLM sets Directory\shell to "none". Removing Pulse's values therefore
+; returns Explorer to its default behaviour. Only values Pulse writes are
+; deleted, so a verb another tool registered in the same key survives.
+;
+; Close Pulse first. Re-run it after reinstalling Pulse and turning the
+; takeover back on.
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell]
+@=-
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\open]
+"DelegateExecute"=-
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\open\command]
+@=-
+"DelegateExecute"=-
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell]
+@=-
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\open]
+"DelegateExecute"=-
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\open\command]
+@=-
+"DelegateExecute"=-
+
+[HKEY_CURRENT_USER\Software\Classes\CLSID\{52205fd8-5dfb-447d-801a-d0b52f2e83e1}\shell\opennewwindow\command]
+@=-
+"DelegateExecute"=-
+
+[HKEY_CURRENT_USER\Software\Classes\CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}\shell]
+@=-
+
+[HKEY_CURRENT_USER\Software\Classes\CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}\shell\open\command]
+@=-
+"DelegateExecute"=-
+
+[HKEY_CURRENT_USER\Software\Classes\CLSID\{645FF040-5081-101B-9F08-00AA002F954E}\shell]
+@=-
+
+[HKEY_CURRENT_USER\Software\Classes\CLSID\{645FF040-5081-101B-9F08-00AA002F954E}\shell\open\command]
+@=-
+"DelegateExecute"=-
+
+; Pulse's own state for the takeover, including the backup it would restore.
+[-HKEY_CURRENT_USER\Software\Pulse\ShellIntegration]
