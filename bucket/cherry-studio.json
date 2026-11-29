@@ -1,10 +1,10 @@
 {
-    "version": "2.2.3",
+    "version": "2.2.5",
     "description": "a desktop client that supports for multiple LLM providers, available on Windows, Mac and Linux.",
     "homepage": "https://cherry-ai.com",
     "license": "Apache-2.0",
-    "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.3/Cherry-Studio-2.2.3-win-x64-portable.exe",
-    "hash": "46a49ee01a2138dcf8a4d8666d28cf91c649af3203820ef8ba2abfda3a905bc6",
+    "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.5/Cherry-Studio-2.2.5-win-x64-portable.exe",
+    "hash": "80031e1d34295922c477e4d7cab9d3f04b9bd109a6b22de9ade60bb2b1866559",
     "pre_install": "Rename-Item \"$dir\\$fname\" \"Cherry-Studio.exe\" -Force",
     "shortcuts": [
         [
