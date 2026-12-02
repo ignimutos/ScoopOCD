@@ -1,12 +1,12 @@
 {
-    "version": "1.1.97",
+    "version": "1.2.0",
     "description": "SSH workspace, SFTP, and terminals in one.",
     "homepage": "https://netcatty.app",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/binaricat/Netcatty/releases/download/v1.1.97/Netcatty-1.1.97-win-x64.exe",
-            "hash": "4f3efa290bb3dbed121f32269d086f81149c67d6b2d97a760adc0555d65ca44e"
+            "url": "https://github.com/binaricat/Netcatty/releases/download/v1.2.0/Netcatty-1.2.0-win-x64.exe",
+            "hash": "ef05b4368ffc5d3acfe91667d682438ef2bd191ecc3ecb8ba698e9a593df701f"
         }
     },
     "pre_install": [
