@@ -1,5 +1,5 @@
 {
-    "version": "2.19.2",
+    "version": "2.19.3",
     "description": "A free, minimalist, lightweight, and high-performance C-drive cleanup tool.",
     "homepage": "https://www.lightc.app/",
     "license": {
@@ -12,8 +12,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Chunyu33/light-c/releases/download/v2.19.2/LightC_portable_x64_v2.19.2.zip",
-            "hash": "38a38bd4fbda8559beafe9143bc0261341bd2d288f189b324368026700d78c27"
+            "url": "https://github.com/Chunyu33/light-c/releases/download/v2.19.3/LightC_portable_x64_v2.19.3.zip",
+            "hash": "8ba6c7b5f97e1d374f1ffef2f5339d92483fed8d037153ba2e6386726020c4b3"
         }
     },
     "persist": [
