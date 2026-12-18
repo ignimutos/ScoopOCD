@@ -1,13 +1,13 @@
 {
-    "version": "0.17.4.102.fc26b97",
+    "version": "0.18.0.0.4a21139",
     "description": "基於 中州韻輸入法引擎／Rime Input Method Engine 等開源技術",
     "homepage": "https://rime.im/",
     "license": "GPL-3.0-only",
     "notes": "更新或卸载前请先退出 Weasel (托盘菜单 - 退出), 否则文件被占用会导致操作失败。",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/rime/weasel/releases/download/latest/weasel-0.17.4.102.fc26b97-installer.exe#/dl.7z",
-            "hash": "cfb712dd90982e3bdea91a720725ade4c1b4f64a5b5c043e56bade1b6649bf57"
+            "url": "https://github.com/rime/weasel/releases/download/latest/weasel-0.18.0.0.4a21139-installer.exe#/dl.7z",
+            "hash": "bb6351987296578a2fec38d67d68ef86ecc56c2bce00254ccf062bf57f579eca"
         }
     },
     "persist": "data",
