@@ -1,5 +1,5 @@
 {
-    "version": "4739-97b44e2",
+    "version": "4757-f128751",
     "description": "Experimental PlayStation Vita emulator",
     "homepage": "https://vita3k.org",
     "license": "GPL-2.0-only",
@@ -9,7 +9,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip",
-            "hash": "bec988ab569e6de0fd9ff1baf9ce5b6647092752260ce98189942ca75b158e8f"
+            "hash": "fb9aa163fab4e677fb4ebb9982ffb0d9d2054c08ac4f16b58980ef7bcb019c2e"
         }
     },
     "pre_install": "Initialize-PersistedFile -Path 'config.yml' -Content \"pref-path: $persist_dir\\pref\"",
