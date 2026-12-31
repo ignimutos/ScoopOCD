@@ -1,0 +1,28 @@
+{
+    "version": "0.8.26",
+    "description": "Fast, 100% offline, encrypted cross-platform clipboard manager & account vault built with Rust + GPUI — floating mini-capsule, smart hover preview, native OCR & zero telemetry.",
+    "homepage": "https://github.com/GXSZone/ClipboardX",
+    "license": "MIT",
+    "notes": "数据保存在 Scoop 的 persist 目录。",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/GXSZone/ClipboardX/releases/download/v0.8.26/clipboardx-windows-x86_64-portable.zip",
+            "hash": "e6fdd964118c3f309f88adc614b0c32e784bb996d5834045278ed0546e82e01d"
+        }
+    },
+    "shortcuts": [
+        [
+            "ClipboardX.exe",
+            "ClipboardX",
+            "--data-dir=\"$persist_dir\""
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/GXSZone/ClipboardX/releases/download/v$version/clipboardx-windows-x86_64-portable.zip"
+            }
+        }
+    }
+}
