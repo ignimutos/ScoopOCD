@@ -10,11 +10,27 @@
             "hash": "e6fdd964118c3f309f88adc614b0c32e784bb996d5834045278ed0546e82e01d"
         }
     },
+    "post_uninstall": [
+        "$locks = Get-Item -LiteralPath \"$env:LOCALAPPDATA\\ClipboardX\" -Force -ErrorAction SilentlyContinue",
+        "if ($locks -and $locks.PSIsContainer -and !$locks.LinkType) {",
+        "    # ClipboardX uses FNV-1a on the data path with ASCII letters in lowercase.",
+        "    $hash = [bigint]::Parse('14695981039346656037')",
+        "    foreach ($b in [Text.Encoding]::UTF8.GetBytes($persist_dir)) {",
+        "        if ($b -ge 65 -and $b -le 90) { $b += 32 }",
+        "        $hash = (($hash -bxor $b) * 1099511628211) -band [uint64]::MaxValue",
+        "    }",
+        "    $lock = Join-Path $locks.FullName ('clipboardx-instance-{0:x16}.lock' -f [uint64]$hash)",
+        "    if (Test-Path -LiteralPath $lock -PathType Leaf) { Remove-Item -LiteralPath $lock }",
+        "    if (!(Get-ChildItem -LiteralPath $locks.FullName -Force)) { [IO.Directory]::Delete($locks.FullName) }",
+        "}"
+    ],
+    "env_set": {
+        "CLIPBOARDX_DATA_DIR": "$persist_dir"
+    },
     "shortcuts": [
         [
             "ClipboardX.exe",
-            "ClipboardX",
-            "--data-dir=\"$persist_dir\""
+            "ClipboardX"
         ]
     ],
     "checkver": "github",
