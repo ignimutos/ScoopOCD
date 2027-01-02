@@ -1,0 +1,30 @@
+{
+    "version": "1.0.2",
+    "description": "插件化, 定制化, 无广告的免费音乐播放器",
+    "homepage": "https://github.com/maotoumao/MusicFreeDesktop",
+    "license": "AGPL-3.0-only",
+    "notes": "更新或卸载前请从系统托盘退出 MusicFree.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/maotoumao/MusicFreeDesktop/releases/download/v1.0.2/MusicFree-1.0.2-win32-x64-portable.zip",
+            "hash": "34c6ad9d9e2d139ed7f3533a2954603929a2b889cf638358056ef823c9ede481"
+        }
+    },
+    "persist": "portable",
+    "post_install": "Restore-RegistryEntry -Map @{ 'run.json' = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\electron.app.MusicFree' } -Path \"$dir\\MusicFree.exe\"",
+    "post_uninstall": "Save-RegistryEntry -Map @{ 'run.json' = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\electron.app.MusicFree' } -Delete",
+    "shortcuts": [
+        [
+            "MusicFree.exe",
+            "MusicFree"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/maotoumao/MusicFreeDesktop/releases/download/v$version/MusicFree-$version-win32-x64-portable.zip"
+            }
+        }
+    }
+}
