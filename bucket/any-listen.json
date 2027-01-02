@@ -1,0 +1,30 @@
+{
+    "version": "0.11.0",
+    "description": "Any Listen desktop App release repository",
+    "homepage": "https://github.com/any-listen/any-listen-desktop",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/any-listen/any-listen-desktop/releases/download/v0.11.0/any-listen-0.11.0-win_x64-green.7z",
+            "hash": "0e00149dcd6db17c46b2595b435acf08fd5e08bfc803f60c7693741994aff4cf"
+        }
+    },
+    "persist": "portable",
+    "shortcuts": [
+        [
+            "any-listen.exe",
+            "Any Listen"
+        ]
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/any-listen/any-listen-desktop/releases/latest",
+        "jsonpath": "$.assets[*].name",
+        "regex": "any-listen-([\\d.]+)-win_x64-green\\.7z"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/any-listen/any-listen-desktop/releases/download/v$version/any-listen-$version-win_x64-green.7z"
+            }
+        }
+    }
+}
